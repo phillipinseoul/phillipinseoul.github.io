@@ -94,7 +94,12 @@ h2{font:600 26px/1.2 var(--display);letter-spacing:-.01em;margin:0 0 18px}
 
 .pubs{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:30px}
 .pub{display:grid;grid-template-columns:184px minmax(0,1fr);gap:24px;align-items:start}
-.pub img{width:100%;aspect-ratio:16/10;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:12px}
+.pub .thumb{position:relative;aspect-ratio:16/10;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.pub .thumb img{position:absolute;inset:0;width:100%;height:100%;transition:opacity .25s ease}
+.pub .thumb .cartoon{object-fit:cover}
+.pub .thumb .teaser{object-fit:contain;opacity:0}
+.pub:hover .thumb .teaser,.pub:focus-within .thumb .teaser{opacity:1}
+.pub:hover .thumb .cartoon,.pub:focus-within .thumb .cartoon{opacity:0}
 .pub h3{font:600 17px/1.35 var(--body);margin:0 0 6px}
 .pub .authors{margin:0 0 4px;color:var(--muted);font-size:14.5px;line-height:1.55}
 .pub .authors a{color:var(--muted);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
@@ -104,6 +109,8 @@ h2{font:600 26px/1.2 var(--display);letter-spacing:-.01em;margin:0 0 18px}
 .pub .pl{display:flex;flex-wrap:wrap;gap:6px}
 .pub .pl a{font-size:13.5px;font-weight:500;padding:3px 10px;border:1px solid var(--line);border-radius:999px;color:var(--ink)}
 .pub .pl a:hover{border-color:var(--accent);color:var(--accent);text-decoration:none}
+.pub.featured{background:#FFF9F1;border:1px solid #FBEBD5;border-radius:16px;padding:16px 18px;margin:0 -19px}
+.pub .pl .soon{font-size:13.5px;font-weight:500;padding:3px 10px;border:1px dashed var(--line);border-radius:999px;color:var(--muted)}
 .note{color:var(--muted);font-size:14.5px;margin:-8px 0 22px}
 
 .plain{margin:0;padding-left:20px}
@@ -124,6 +131,7 @@ footer{max-width:1180px;margin:0 auto;padding:24px 32px 48px;color:var(--muted);
   .hint{max-width:60%;font-size:12px}
   section{margin-top:56px}
   .pub{grid-template-columns:110px minmax(0,1fr);gap:14px}
+  .pub.featured{padding:12px;margin:0 -13px}
   .news li{grid-template-columns:78px minmax(0,1fr);gap:10px}
   footer{padding:20px 18px 40px}
 }
@@ -189,7 +197,7 @@ footer{max-width:1180px;margin:0 auto;padding:24px 32px 48px;color:var(--muted);
     <img src="https://phillipinseoul.github.io/assets/img/google_logo.png" alt="Google">
     <div>
       <p><strong>Student Researcher</strong>, <a href="https://deepmind.google/">Google DeepMind</a> (Mountain View, CA)</p>
-      <p class="when">May 2026 – Current (Host: <a href="https://geometry.stanford.edu/?member=guibas">Leonidas Guibas</a>)</p>
+      <p class="when">May 2026 – Dec 2026 (Host: <a href="https://geometry.stanford.edu/?member=guibas">Leonidas Guibas</a>)</p>
     </div>
   </div>
 </section>
@@ -197,6 +205,7 @@ footer{max-width:1180px;margin:0 auto;padding:24px 32px 48px;color:var(--muted);
 <section id="news">
   <h2>News</h2>
   <ul class="news" id="newslist">
+    <li><time>Dec 2026</time><span><a href="https://openreview.net/pdf?id=T2vmqzV4MD">Hidden Sensitivity</a> is accepted to <strong>ICLR 2027</strong>.</span></li>
     <li><time>Jun 2026</time><span><a href="https://arxiv.org/abs/2511.21415">DiverseVAR</a> is accepted to <strong>ECCV 2026</strong>.</span></li>
     <li><time>May 2026</time><span>I joined <strong>Google DeepMind (Mountain View)</strong> as a Student Researcher, hosted by <a href="https://geometry.stanford.edu/?member=guibas">Leonidas Guibas</a>.</span></li>
     <li><time>Feb 2026</time><span><a href="https://token-warping-mllm.github.io/">Token Warping</a> is accepted to <strong>CVPR 2026</strong>.</span></li>
@@ -218,84 +227,103 @@ footer{max-width:1180px;margin:0 auto;padding:24px 32px 48px;color:var(--muted);
 
 <section id="publications">
   <h2>Publications</h2>
+  <p class="note">* denotes equal contribution</p>
   <ol class="pubs">
-    <li class="pub">
-      <img src="https://phillipinseoul.github.io/assets/img/hidden_sensitivity_thumbnail.png" alt="" loading="lazy">
+    <li class="pub featured">
+      <div class="thumb"><img class="cartoon" src="./assets/img/cartoon/hidden_sensitivity.svg" alt="" loading="lazy"><img class="teaser" src="./assets/img/hidden_sensitivity_thumbnail.png" alt="" loading="lazy"></div>
       <div>
-        <h3>Hidden Sensitivity in Spatial Reasoning Evaluation: Diagnosis and Re-ranking with VSI-Bench</h3>
-        <p class="authors"><span class="me">Phillip Y. Lee</span>, Jin Yoo, Minseo Kim, <a href="https://geometry.stanford.edu/?member=guibas">Leonidas Guibas</a>, <a href="https://mhsung.github.io/">Minhyuk Sung</a></p>
-        <p class="venue"><em>Combining Theory and Benchmark (CTB) Workshop at ICML 2026</em></p>
-        <div class="pl"><a href="https://openreview.net/pdf?id=veFSwiJogR">PDF</a></div>
+        <h3>Hidden Sensitivity in Spatial Reasoning Benchmarks: Diagnosis and Factor-Balanced Evaluation</h3>
+        <p class="authors"><span class="me">Phillip Lee*</span>, Jin Yoo*, <a href="https://mskim28.github.io/">Minseo Kim*</a>, <a href="https://geometry.stanford.edu/?member=guibas">Leonidas Guibas</a>, <a href="https://mhsung.github.io/">Minhyuk Sung</a></p>
+        <p class="venue"><em>ICLR 2027 (also at Combining Theory and Benchmark (CTB) Workshop @ ICML 2026)</em></p>
+        <div class="pl"><a href="https://openreview.net/pdf?id=T2vmqzV4MD">OpenReview</a><span class="soon">arXiv (Coming Soon)</span></div>
       </div>
     </li>
     <li class="pub">
-      <img src="https://phillipinseoul.github.io/assets/img/token-warping-thumbnail.png" alt="" loading="lazy">
+      <div class="thumb"><img class="cartoon" src="./assets/img/cartoon/beep.svg" alt="" loading="lazy"><img class="teaser" src="./assets/img/beep_thumbnail.png" alt="" loading="lazy"></div>
+      <div>
+        <h3>Follow the BEEP: Belief over Entities for Embodied Spatial Perception</h3>
+        <p class="authors"><a href="https://preacherwhite.github.io/">Daniel Wang</a>, <a href="https://lan-lw.github.io/">Lan Wang</a>, <a href="https://yujheli.github.io/">Yu-Jhe Li</a>, <a href="https://ayushjain1144.github.io/">Ayush Jain</a>, <span class="me">Phillip Lee</span>, <a href="https://kerrydrx.github.io/">Ruxiao Duan</a>, <a href="https://patrickrim.com/">Patrick Rim</a>, Jui-Hsin Lai, <a href="https://geometry.stanford.edu/?member=guibas">Leonidas Guibas</a>, <a href="https://www.cs.yale.edu/homes/wong-alex/">Alex Wong</a>, <a href="https://faculty.ucmerced.edu/mhyang/">Ming-Hsuan Yang</a></p>
+        <p class="venue"><em>Preprint 2026</em></p>
+        <div class="pl"><a href="https://arxiv.org/pdf/2612.14252">PDF</a><a href="https://arxiv.org/abs/2612.14252">arXiv</a></div>
+      </div>
+    </li>
+    <li class="pub">
+      <div class="thumb"><img class="cartoon" src="./assets/img/cartoon/resque.svg" alt="" loading="lazy"><img class="teaser" src="./assets/img/resque_thumbnail.png" alt="" loading="lazy"></div>
+      <div>
+        <h3>ReSQue: Representative Surrogate Query for Streaming Video KV Cache Compression</h3>
+        <p class="authors"><a href="https://choidaedae.github.io/">Daehyeon Choi</a>, <a href="https://sang-w00.github.io/">Sangwoo Youn</a>, <a href="https://charlieppark.kr/">Chanho Park</a>, <a href="https://jh27kim.github.io/">Jaihoon Kim</a>, <span class="me">Phillip Lee</span>, <a href="https://byungkwanlee.github.io/ByungKwanLee-CV/">Byung-Kwan Lee</a>, <a href="https://mhsung.github.io/">Minhyuk Sung</a></p>
+        <p class="venue"><em>Preprint 2026</em></p>
+        <div class="pl"><a href="https://resque-streaming-kv.github.io/">Project</a><a href="https://resque-streaming-kv.github.io/ReSQue.pdf">PDF</a><a href="https://arxiv.org/abs/2611.41446">arXiv</a><a href="https://github.com/KAIST-Visual-AI-Group/ReSQue">Code</a></div>
+      </div>
+    </li>
+    <li class="pub featured">
+      <div class="thumb"><img class="cartoon" src="./assets/img/cartoon/token_warping.svg" alt="" loading="lazy"><img class="teaser" src="./assets/img/token-warping-thumbnail.png" alt="" loading="lazy"></div>
       <div>
         <h3>Token Warping Helps MLLMs Look from Nearby Viewpoints</h3>
-        <p class="authors"><span class="me">Phillip Y. Lee*</span>, <a href="https://charlieppark.kr/">Chanho Park*</a>, <a href="https://uygnim99.github.io/">Mingue Park</a>, <a href="https://dvelopery0115.github.io/">Seungwoo Yoo</a>, <a href="https://63days.github.io/">Juil Koo</a>, <a href="https://mhsung.github.io/">Minhyuk Sung</a></p>
+        <p class="authors"><span class="me">Phillip Lee*</span>, <a href="https://charlieppark.kr/">Chanho Park*</a>, <a href="https://uygnim99.github.io/">Mingue Park</a>, <a href="https://dvelopery0115.github.io/">Seungwoo Yoo</a>, <a href="https://63days.github.io/">Juil Koo</a>, <a href="https://mhsung.github.io/">Minhyuk Sung</a></p>
         <p class="venue"><em>CVPR 2026</em></p>
         <div class="pl"><a href="https://token-warping-mllm.github.io/">Project</a><a href="https://arxiv.org/abs/2604.02870">arXiv</a></div>
       </div>
     </li>
     <li class="pub">
-      <img src="https://phillipinseoul.github.io/assets/img/vgavs.png" alt="" loading="lazy">
+      <div class="thumb"><img class="cartoon" src="./assets/img/cartoon/active_view.svg" alt="" loading="lazy"><img class="teaser" src="./assets/img/vgavs.png" alt="" loading="lazy"></div>
       <div>
         <h3>Toward Ambulatory Vision: Learning Visually-Grounded Active View Selection</h3>
-        <p class="authors"><a href="https://63days.github.io/">Juil Koo*</a>, <a href="https://choidaedae.github.io/">Daehyeon Choi*</a>, <a href="https://sang-w00.github.io/">Sangwoo Youn*</a>, <span class="me">Phillip Y. Lee</span>, <a href="https://mhsung.github.io/">Minhyuk Sung</a></p>
+        <p class="authors"><a href="https://63days.github.io/">Juil Koo*</a>, <a href="https://choidaedae.github.io/">Daehyeon Choi*</a>, <a href="https://sang-w00.github.io/">Sangwoo Youn*</a>, <span class="me">Phillip Lee</span>, <a href="https://mhsung.github.io/">Minhyuk Sung</a></p>
         <p class="venue"><em>Reinforcement Learning from World Feedback (RLxF) Workshop at ICML 2026</em></p>
         <div class="pl"><a href="https://active-view-selection.github.io/">Project</a><a href="https://arxiv.org/pdf/2512.13250">PDF</a><a href="https://arxiv.org/abs/2512.13250">arXiv</a></div>
       </div>
     </li>
     <li class="pub">
-      <img src="https://phillipinseoul.github.io/assets/img/diversevar_thumbnail.png" alt="" loading="lazy">
+      <div class="thumb"><img class="cartoon" src="./assets/img/cartoon/diversevar.svg" alt="" loading="lazy"><img class="teaser" src="./assets/img/diversevar_thumbnail.png" alt="" loading="lazy"></div>
       <div>
         <h3>DiverseVAR: Balancing Diversity and Quality of Next-Scale Visual Autoregressive Models</h3>
-        <p class="authors">Mingue Park*, <a href="https://scholar.google.com/citations?user=mmNOk74AAAAJ&hl=en">Prin Phunyaphibarn*</a>, <span class="me">Phillip Y. Lee</span>, <a href="https://mhsung.github.io/">Minhyuk Sung</a></p>
+        <p class="authors"><a href="https://uygnim99.github.io/">Mingue Park*</a>, <a href="https://scholar.google.com/citations?user=mmNOk74AAAAJ&hl=en">Prin Phunyaphibarn*</a>, <span class="me">Phillip Lee</span>, <a href="https://mhsung.github.io/">Minhyuk Sung</a></p>
         <p class="venue"><em>ECCV 2026</em></p>
         <div class="pl"><a href="https://arxiv.org/abs/2511.21415">arXiv</a></div>
       </div>
     </li>
     <li class="pub">
-      <img src="https://phillipinseoul.github.io/assets/img/unconditional_thumbnail.png" alt="" loading="lazy">
+      <div class="thumb"><img class="cartoon" src="./assets/img/cartoon/unconditional.svg" alt="" loading="lazy"><img class="teaser" src="./assets/img/unconditional_thumbnail.png" alt="" loading="lazy"></div>
       <div>
         <h3>Unconditional Priors Matter! Improving Conditional Generation of Fine-Tuned Diffusion Models</h3>
-        <p class="authors"><a href="https://scholar.google.com/citations?user=mmNOk74AAAAJ&hl=en">Prin Phunyaphibarn</a>, <span class="me">Phillip Y. Lee</span>, <a href="https://jh27kim.github.io/">Jaihoon Kim</a>, <a href="https://mhsung.github.io/">Minhyuk Sung</a></p>
+        <p class="authors"><a href="https://scholar.google.com/citations?user=mmNOk74AAAAJ&hl=en">Prin Phunyaphibarn</a>, <span class="me">Phillip Lee</span>, <a href="https://jh27kim.github.io/">Jaihoon Kim</a>, <a href="https://mhsung.github.io/">Minhyuk Sung</a></p>
         <p class="venue"><em>WACV 2026</em></p>
         <div class="pl"><a href="https://unconditional-priors-matter.github.io/">Project</a><a href="https://unconditional-priors-matter.github.io/static/unconditional-priors-matter.pdf">PDF</a><a href="https://arxiv.org/abs/2503.20240">arXiv</a></div>
       </div>
     </li>
-    <li class="pub">
-      <img src="https://phillipinseoul.github.io/assets/img/apc_thumbnail.png" alt="" loading="lazy">
+    <li class="pub featured">
+      <div class="thumb"><img class="cartoon" src="./assets/img/cartoon/apc.svg" alt="" loading="lazy"><img class="teaser" src="./assets/img/apc_thumbnail.png" alt="" loading="lazy"></div>
       <div>
         <h3>Perspective-Aware Reasoning in Vision-Language Models via Mental Imagery Simulation</h3>
-        <p class="authors"><span class="me">Phillip Y. Lee</span>, <a href="https://jihyeonje.com/">Jihyeon Je</a>, <a href="https://charlieppark.kr/">Chanho Park</a>, <a href="https://mikacuy.github.io/">Mikaela Angelina Uy</a>, <a href="https://geometry.stanford.edu/?member=guibas">Leonidas Guibas</a>, <a href="https://mhsung.github.io/">Minhyuk Sung</a></p>
-        <p class="venue"><em>ICCV 2025 / Human to Robot (H2R) Workshop at CoRL 2025</em></p>
+        <p class="authors"><span class="me">Phillip Lee</span>, <a href="https://jihyeonje.com/">Jihyeon Je</a>, <a href="https://charlieppark.kr/">Chanho Park</a>, <a href="https://mikacuy.github.io/">Mikaela Angelina Uy</a>, <a href="https://geometry.stanford.edu/?member=guibas">Leonidas Guibas</a>, <a href="https://mhsung.github.io/">Minhyuk Sung</a></p>
+        <p class="venue"><em>ICCV 2025 (also at Human to Robot (H2R) Workshop @ CoRL 2025)</em></p>
         <div class="pl"><a href="https://apc-vlm.github.io/">Project</a><a href="https://apc-vlm.github.io/static/Perspective_Aware_Reasoning_Preprint.pdf">PDF</a><a href="https://arxiv.org/abs/2504.17207">arXiv</a></div>
       </div>
     </li>
     <li class="pub">
-      <img src="https://phillipinseoul.github.io/assets/img/groundit_thumbnail.png" alt="" loading="lazy">
+      <div class="thumb"><img class="cartoon" src="./assets/img/cartoon/groundit.svg" alt="" loading="lazy"><img class="teaser" src="./assets/img/groundit_thumbnail.png" alt="" loading="lazy"></div>
       <div>
         <h3>GrounDiT: Grounding Diffusion Transformers via Noisy Patch Transplantation</h3>
-        <p class="authors"><span class="me">Phillip Y. Lee*</span>, <a href="https://github.com/taehoon-yoon/">Taehoon Yoon*</a>, <a href="https://mhsung.github.io/">Minhyuk Sung</a></p>
+        <p class="authors"><span class="me">Phillip Lee*</span>, <a href="https://taehoon-yoon.github.io/">Taehoon Yoon*</a>, <a href="https://mhsung.github.io/">Minhyuk Sung</a></p>
         <p class="venue"><em>NeurIPS 2024</em></p>
         <div class="pl"><a href="https://groundit-diffusion.github.io/">Project</a><a href="https://groundit-diffusion.github.io/static/groundit_paper.pdf">PDF</a><a href="https://arxiv.org/abs/2410.20474/">arXiv</a></div>
       </div>
     </li>
     <li class="pub">
-      <img src="https://phillipinseoul.github.io/assets/img/reground_thumbnail.png" alt="" loading="lazy">
+      <div class="thumb"><img class="cartoon" src="./assets/img/cartoon/reground.svg" alt="" loading="lazy"><img class="teaser" src="./assets/img/reground_thumbnail.png" alt="" loading="lazy"></div>
       <div>
         <h3>ReGround: Improving Textual and Spatial Grounding at No Cost</h3>
-        <p class="authors"><span class="me">Phillip Y. Lee</span>, <a href="https://mhsung.github.io/">Minhyuk Sung</a></p>
+        <p class="authors"><span class="me">Phillip Lee</span>, <a href="https://mhsung.github.io/">Minhyuk Sung</a></p>
         <p class="venue"><em>ECCV 2024</em></p>
         <div class="pl"><a href="https://re-ground.github.io/">Project</a><a href="https://re-ground.github.io/static/reground_paper.pdf">PDF</a><a href="https://arxiv.org/abs/2403.13589/">arXiv</a><a href="https://phillipinseoul.github.io/assets/reground_bibtex.txt">BibTex</a><a href="https://drive.google.com/file/d/1CUevPt-1NAwowoB4rBnd2WrMdCcWELGs/view">Slides</a></div>
       </div>
     </li>
     <li class="pub">
-      <img src="https://phillipinseoul.github.io/assets/img/syncdiffusion_thumbnail_v2.png" alt="" loading="lazy">
+      <div class="thumb"><img class="cartoon" src="./assets/img/cartoon/syncdiffusion.svg" alt="" loading="lazy"><img class="teaser" src="./assets/img/syncdiffusion_thumbnail_v2.png" alt="" loading="lazy"></div>
       <div>
         <h3>SyncDiffusion: Coherent Montage via Synchronized Joint Diffusions</h3>
-        <p class="authors"><span class="me">Phillip Y. Lee</span>, <a href="https://soulmates2.github.io/">Kunho Kim</a>, <a href="https://kormachine.github.io/">Hyunjin Kim</a>, <a href="https://mhsung.github.io/">Minhyuk Sung</a></p>
+        <p class="authors"><span class="me">Phillip Lee</span>, <a href="https://soulmates2.github.io/">Kunho Kim</a>, <a href="https://kormachine.github.io/">Hyunjin Kim</a>, <a href="https://mhsung.github.io/">Minhyuk Sung</a></p>
         <p class="venue"><em>NeurIPS 2023</em></p>
         <div class="pl"><a href="https://syncdiffusion.github.io/">Project</a><a href="https://syncdiffusion.github.io/static/syncdiffusion_pdf.pdf">PDF</a><a href="https://arxiv.org/abs/2306.05178/">arXiv</a><a href="https://github.com/KAIST-Geometric-AI-Group/SyncDiffusion/">Code</a><a href="https://phillipinseoul.github.io/assets/syncdiffusion_bibtex.txt">BibTex</a><a href="https://huggingface.co/spaces/KAIST-Visual-AI-Group/syncdiffusion-demo/">Demo</a><a href="https://neurips.cc/virtual/2023/81374/">Talk</a></div>
       </div>
